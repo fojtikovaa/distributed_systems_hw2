@@ -1,0 +1,11 @@
+.git
+.gitignore
+.dart_tool
+.idea
+.vscode
+*.iml
+*.log
+build/
+.packages
+.pub-cache
+.pub/

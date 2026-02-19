@@ -1,0 +1,11 @@
+{
+  "name": "Texas Hold'em Poker Evaluator",
+  "short_name": "Poker Eval",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#388E3C",
+  "theme_color": "#388E3C",
+  "description": "A Texas Hold'em poker hand evaluation app",
+  "orientation": "portrait-primary",
+  "prefer_related_applications": false
+}

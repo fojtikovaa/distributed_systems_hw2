@@ -1,0 +1,42 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: poker-backend
+  labels:
+    app: poker-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: poker-backend
+  template:
+    metadata:
+      labels:
+        app: poker-backend
+    spec:
+      containers:
+      - name: poker-backend
+        image: gcr.io/mimetic-union-485913-k5/poker-backend:latest
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+          name: http
+        resources:
+          requests:
+            memory: "64Mi"
+            cpu: "100m"
+          limits:
+            memory: "128Mi"
+            cpu: "200m"
+        livenessProbe:
+          httpGet:
+            path: /api/health
+            port: 8080
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /api/health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
